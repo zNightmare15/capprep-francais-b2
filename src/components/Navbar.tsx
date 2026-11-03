@@ -12,6 +12,7 @@ import {
   Square,
   FileEdit,
   Terminal,
+  Coffee,
 } from 'lucide-react';
 import { speechService } from '../utils/speech';
 import { getRankInfo } from '../utils/storage';
@@ -19,6 +20,7 @@ import { getRankInfo } from '../utils/storage';
 export type ActiveTab =
   | 'dashboard'
   | 'datacamp'
+  | 'casual'
   | 'pitch'
   | 'written'
   | 'grammar'
@@ -73,6 +75,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       mobileLabel: 'DataCamp',
       icon: <Terminal className="w-4 h-4" />,
       badge: 'IDE',
+    },
+    {
+      id: 'casual',
+      label: 'Café & Charla Casual',
+      mobileLabel: 'Casual',
+      icon: <Coffee className="w-4 h-4" />,
+      badge: 'Fluidez',
     },
     {
       id: 'pitch',

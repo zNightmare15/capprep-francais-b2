@@ -243,14 +243,20 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
               onClick={() => onNavigate('datacamp')}
               className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/25 active:scale-95 transition-all"
             >
-              💻 Abrir DataCamp FR Lab
+              💻 DataCamp FR Lab
               <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => onNavigate('casual')}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/25 to-orange-600/25 hover:from-amber-500/40 hover:to-orange-600/40 text-amber-200 border border-amber-400/40 font-bold text-xs sm:text-sm active:scale-95 transition-all"
+            >
+              ☕ Café & Charla Casual
             </button>
             <button
               onClick={() => onNavigate('pitch')}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-sky-500/25 active:scale-95 transition-all"
             >
-              Practicar Mi Pitch & TFG
+              Pitch & TFG
             </button>
             <button
               onClick={() => onNavigate('written')}

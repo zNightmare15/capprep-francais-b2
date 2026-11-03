@@ -412,3 +412,4 @@ export const DATACAMP_EXERCISES: DataCampExercise[] = [
       "Bonjour Monsieur Laurent. Suite à notre mêlée quotidienne de ce matin, je vous fais un point d'avancement. J'ai validé l'interface web ; cependant, je rencontre un léger blocage sur la requête SQL. Veuillez trouver ci-joint le rapport de test. Auriez-vous dix minutes cet après-midi pour en discuter ? Je reste à votre entière disposition. Bien cordialement, Samuel Ramírez.",
   },
 ];
+

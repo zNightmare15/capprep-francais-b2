@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Zap } from 'lucide-react';
 import { Navbar, ActiveTab } from './components/Navbar';
 import { DashboardModule } from './components/DashboardModule';
+import { DataCampModule } from './components/DataCampModule';
 import { PitchAndCVModule } from './components/PitchAndCVModule';
 import { WrittenTestModule } from './components/WrittenTestModule';
 import { GrammarHybridModule } from './components/GrammarHybridModule';
@@ -153,6 +154,10 @@ export function App() {
             onNavigate={setActiveTab}
             onAddXp={handleAddXp}
           />
+        )}
+
+        {activeTab === 'datacamp' && (
+          <DataCampModule onAddXp={handleAddXp} />
         )}
 
         {activeTab === 'pitch' && (

@@ -353,3 +353,4 @@ export const WRITTEN_QCM_QUESTIONS: WrittenQcmQuestion[] = [
     explanationEs: '"Malgré" (a pesar de) va seguido directamente de un sustantivo ("malgré des conditions..."), nunca de "de" ("malgré de" es incorrecto).',
   },
 ];
+

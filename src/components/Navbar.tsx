@@ -11,12 +11,14 @@ import {
   Zap,
   Square,
   FileEdit,
+  Terminal,
 } from 'lucide-react';
 import { speechService } from '../utils/speech';
 import { getRankInfo } from '../utils/storage';
 
 export type ActiveTab =
   | 'dashboard'
+  | 'datacamp'
   | 'pitch'
   | 'written'
   | 'grammar'
@@ -63,7 +65,14 @@ export const Navbar: React.FC<NavbarProps> = ({
       id: 'dashboard',
       label: 'Centro de Mando',
       mobileLabel: 'Inicio',
-      icon: <LayoutDashboard className="w-4 h-4 sm:w-4 sm:h-4" />,
+      icon: <LayoutDashboard className="w-4 h-4" />,
+    },
+    {
+      id: 'datacamp',
+      label: 'DataCamp FR Lab',
+      mobileLabel: 'DataCamp',
+      icon: <Terminal className="w-4 h-4" />,
+      badge: 'IDE',
     },
     {
       id: 'pitch',
@@ -76,7 +85,6 @@ export const Navbar: React.FC<NavbarProps> = ({
       label: 'Prueba Escrita B2',
       mobileLabel: 'Escrito',
       icon: <FileEdit className="w-4 h-4" />,
-      badge: 'Nuevo',
     },
     {
       id: 'grammar',
@@ -214,7 +222,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`group relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs lg:text-sm font-bold whitespace-nowrap transition-all duration-200 ${
+                  className={`group relative flex items-center gap-2 px-3 py-2 rounded-xl text-xs lg:text-sm font-bold whitespace-nowrap transition-all duration-200 ${
                     isActive
                       ? 'bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-lg shadow-sky-600/25 border border-sky-400/40'
                       : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
@@ -248,12 +256,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </header>
 
-      {/* iPhone / Mobile Native Bottom Dock Navigation Bar */}
+      {/* iPhone / Mobile Native Bottom Dock Navigation Bar (Horizontal swipeable or 8-grid) */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#070b19]/95 backdrop-blur-2xl border-t border-white/15 px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(0,0,0,0.6)]"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#070b19]/95 backdrop-blur-2xl border-t border-white/15 px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(0,0,0,0.6)]"
         aria-label="Navegación móvil iPhone"
       >
-        <div className="grid grid-cols-7 gap-0.5 max-w-md mx-auto">
+        <div className="flex items-center justify-between gap-1 overflow-x-auto no-scrollbar max-w-md mx-auto">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (
@@ -263,7 +271,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setActiveTab(item.id);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all active:scale-90 ${
+                className={`flex flex-col items-center justify-center py-1.5 px-2 min-w-[48px] rounded-xl transition-all active:scale-90 shrink-0 ${
                   isActive
                     ? 'bg-gradient-to-b from-sky-500/25 to-indigo-600/25 text-sky-300 border border-sky-400/40'
                     : 'text-slate-400 hover:text-slate-200'
@@ -272,7 +280,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className={isActive ? 'text-sky-400 scale-110' : ''}>
                   {item.icon}
                 </div>
-                <span className="text-[10px] font-bold mt-1 leading-none tracking-tight truncate w-full text-center">
+                <span className="text-[9px] font-bold mt-1 leading-none tracking-tight">
                   {item.mobileLabel}
                 </span>
               </button>

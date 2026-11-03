@@ -13,6 +13,13 @@ import {
   Trophy,
   Cpu,
   RotateCcw,
+  Terminal,
+  Coffee,
+  FileEdit,
+  UserCheck,
+  BookOpenCheck,
+  Mic,
+  LifeBuoy,
 } from 'lucide-react';
 import { SAMUEL_PROFILE, FOUR_WEEK_ROADMAP } from '../data/samuelProfile';
 import { INTERVIEW_VERBS } from '../data/verbsAndGrammar';
@@ -185,6 +192,85 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
 
   return (
     <div className="space-y-8">
+      {/* Quick Visual Launcher for All 7 Study Modules (Impossible to miss on iPhone or PC!) */}
+      <div className="glass-card rounded-3xl p-4 sm:p-6 border-sky-500/30 space-y-3">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-sky-400">
+            🚀 Menú Rápido de Módulos Interactivos (Toca cualquiera para entrar)
+          </span>
+          <span className="text-[11px] text-emerald-400 font-bold">
+            v3.0 Live • iPhone & PC
+          </span>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5">
+          {[
+            {
+              id: 'casual' as ActiveTab,
+              title: '☕ Café & Charla Casual',
+              sub: 'Fluidez y vida diaria',
+              style: 'from-amber-500/25 to-orange-600/25 border-amber-400/50 text-amber-200',
+              icon: <Coffee className="w-5 h-5 text-amber-400" />,
+            },
+            {
+              id: 'datacamp' as ActiveTab,
+              title: '💻 DataCamp FR Lab',
+              sub: 'Programa tu francés',
+              style: 'from-emerald-500/25 to-teal-600/25 border-emerald-400/50 text-emerald-200',
+              icon: <Terminal className="w-5 h-5 text-emerald-400" />,
+            },
+            {
+              id: 'written' as ActiveTab,
+              title: '✍️ Prueba Escrita B2',
+              sub: 'E-mails y examen',
+              style: 'from-sky-500/25 to-blue-600/25 border-sky-400/50 text-sky-200',
+              icon: <FileEdit className="w-5 h-5 text-sky-400" />,
+            },
+            {
+              id: 'pitch' as ActiveTab,
+              title: '🎙️ Pitch, TFG & CV',
+              sub: 'Tu defensa personal',
+              style: 'from-indigo-500/25 to-purple-600/25 border-indigo-400/50 text-indigo-200',
+              icon: <UserCheck className="w-5 h-5 text-indigo-400" />,
+            },
+            {
+              id: 'grammar' as ActiveTab,
+              title: '📚 Verbos & Frases B2',
+              sub: 'Conjugación y juegos',
+              style: 'from-purple-500/25 to-pink-600/25 border-purple-400/50 text-purple-200',
+              icon: <BookOpenCheck className="w-5 h-5 text-purple-400" />,
+            },
+            {
+              id: 'vocab' as ActiveTab,
+              title: '⚡ Arcade Técnico',
+              sub: 'Flashcards & Match',
+              style: 'from-cyan-500/25 to-sky-600/25 border-cyan-400/50 text-cyan-200',
+              icon: <Cpu className="w-5 h-5 text-cyan-400" />,
+            },
+            {
+              id: 'simulator' as ActiveTab,
+              title: '🎧 Simulador Oral',
+              sub: 'Entrevista con voz',
+              style: 'from-rose-500/25 to-pink-600/25 border-rose-400/50 text-rose-200',
+              icon: <Mic className="w-5 h-5 text-rose-400" />,
+            },
+          ].map((mod) => (
+            <button
+              key={mod.id}
+              onClick={() => onNavigate(mod.id)}
+              className={`text-left p-3.5 rounded-2xl bg-gradient-to-br ${mod.style} border hover:scale-[1.03] active:scale-95 transition-all shadow-lg flex flex-col justify-between gap-2`}
+            >
+              {mod.icon}
+              <div>
+                <div className="text-xs sm:text-sm font-black leading-tight text-white">
+                  {mod.title}
+                </div>
+                <div className="text-[10px] opacity-80 mt-0.5">{mod.sub}</div>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Top Interactive Grid: Hero Profile + Live Quick-Fire Challenge */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left 7 cols: Hero Welcome & Interactive Audio Badges */}

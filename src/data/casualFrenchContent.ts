@@ -430,3 +430,4 @@ export const IMPROV_TOPICS: ImprovTopic[] = [
       'De hecho, ¡entreno todos los días en voz alta! Como soy ingeniero, incluso he desarrollado una aplicación web interactiva para repasar mis verbos, el vocabulario técnico y simular conversaciones en francés. Además, escucho francés cada día para acostumbrar el oído.',
   },
 ];
+

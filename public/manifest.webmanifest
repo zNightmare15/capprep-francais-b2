@@ -1,0 +1,10 @@
+{
+  "name": "CapPrep Français B2 — Samuel Ramírez",
+  "short_name": "CapPrep B2",
+  "description": "Preparación intensiva Francés B2 para Capgemini ADC Valencia (Oral + Prueba Escrita + Telemática)",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050814",
+  "theme_color": "#050814",
+  "orientation": "portrait-primary"
+}

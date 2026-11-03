@@ -1,9 +1,14 @@
 // Web Speech API utilities for French TTS (Text-to-Speech) and STT (Speech-to-Text)
 
+type SpeakingListener = (isSpeaking: boolean, currentText: string) => void;
+
 class FrenchSpeechService {
   private synth: SpeechSynthesis | null = null;
   private voices: SpeechSynthesisVoice[] = [];
-  private preferredRate: number = 0.92; // Slightly slower than 1.0 for clear B2 comprehension
+  private preferredRate: number = 0.92;
+  private listeners: Set<SpeakingListener> = new Set();
+  private currentlySpeaking: boolean = false;
+  private currentText: string = '';
 
   constructor() {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -20,14 +25,26 @@ class FrenchSpeechService {
     this.voices = this.synth.getVoices();
   }
 
+  public subscribe(listener: SpeakingListener): () => void {
+    this.listeners.add(listener);
+    listener(this.currentlySpeaking, this.currentText);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+
+  private notify(speaking: boolean, text: string = '') {
+    this.currentlySpeaking = speaking;
+    this.currentText = text;
+    this.listeners.forEach((fn) => fn(speaking, text));
+  }
+
   public getFrenchVoices(): SpeechSynthesisVoice[] {
     if (!this.synth) return [];
     if (this.voices.length === 0) {
       this.voices = this.synth.getVoices();
     }
-    return this.voices.filter(
-      (v) => v.lang.toLowerCase().startsWith('fr')
-    );
+    return this.voices.filter((v) => v.lang.toLowerCase().startsWith('fr'));
   }
 
   public setRate(rate: number) {
@@ -46,7 +63,6 @@ class FrenchSpeechService {
 
     this.synth.cancel();
 
-    // Clean markdown or special symbols before speaking
     const cleanText = text
       .replace(/[*_#`~]/g, '')
       .replace(/\[(.*?)\]/g, '$1')
@@ -59,9 +75,14 @@ class FrenchSpeechService {
 
     const frVoices = this.getFrenchVoices();
     if (frVoices.length > 0) {
-      // Prefer Google Français, Microsoft Paul/Julie/Denise/Henri, or natural voices
       const naturalVoice =
-        frVoices.find((v) => v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Denise') || v.name.includes('Henri')) ||
+        frVoices.find(
+          (v) =>
+            v.name.includes('Natural') ||
+            v.name.includes('Google') ||
+            v.name.includes('Denise') ||
+            v.name.includes('Henri')
+        ) ||
         frVoices.find((v) => v.lang === 'fr-FR') ||
         frVoices[0];
       if (naturalVoice) {
@@ -69,11 +90,21 @@ class FrenchSpeechService {
       }
     }
 
-    if (onEnd) {
-      utterance.onend = () => onEnd();
-      utterance.onerror = () => onEnd();
-    }
+    utterance.onstart = () => {
+      this.notify(true, cleanText);
+    };
 
+    utterance.onend = () => {
+      this.notify(false, '');
+      if (onEnd) onEnd();
+    };
+
+    utterance.onerror = () => {
+      this.notify(false, '');
+      if (onEnd) onEnd();
+    };
+
+    this.notify(true, cleanText);
     this.synth.speak(utterance);
   }
 
@@ -81,19 +112,21 @@ class FrenchSpeechService {
     if (this.synth) {
       this.synth.cancel();
     }
+    this.notify(false, '');
   }
 }
 
 export const speechService = new FrenchSpeechService();
 
-// Speech Recognition (STT) wrapper for French practice
 export interface SpeechRecognitionResultCallback {
   onResult: (transcript: string, isFinal: boolean) => void;
   onError?: (error: string) => void;
   onEnd?: () => void;
 }
 
-export function createFrenchRecognizer(callbacks: SpeechRecognitionResultCallback) {
+export function createFrenchRecognizer(
+  callbacks: SpeechRecognitionResultCallback
+) {
   if (typeof window === 'undefined') return null;
 
   const SpeechRecognitionAPI =
@@ -122,7 +155,10 @@ export function createFrenchRecognizer(callbacks: SpeechRecognitionResultCallbac
         interimTranscript += event.results[i][0].transcript;
       }
     }
-    callbacks.onResult((accumulatedFinal + interimTranscript).trim(), interimTranscript === '');
+    callbacks.onResult(
+      (accumulatedFinal + interimTranscript).trim(),
+      interimTranscript === ''
+    );
   };
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -156,4 +192,3 @@ export function createFrenchRecognizer(callbacks: SpeechRecognitionResultCallbac
     },
   };
 }
-

@@ -20,6 +20,7 @@ import {
   BookOpenCheck,
   Mic,
   LifeBuoy,
+  PhoneCall,
 } from 'lucide-react';
 import { SAMUEL_PROFILE, FOUR_WEEK_ROADMAP } from '../data/samuelProfile';
 import { INTERVIEW_VERBS } from '../data/verbsAndGrammar';
@@ -192,6 +193,32 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
 
   return (
     <div className="space-y-8">
+      {/* Urgent Action Banner: 5-10 Min Phone Level Check */}
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-950/90 via-teal-950/80 to-sky-950/90 border-2 border-emerald-400/50 p-5 sm:p-6 shadow-2xl">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-black">
+              <PhoneCall className="w-3.5 h-3.5 animate-pulse" />
+              PREPARACIÓN INMEDIATA • LLAMADA DE NIVEL (5–10 MIN)
+            </div>
+            <h3 className="text-lg sm:text-xl font-black text-white">
+              ¿Te llaman pronto para comprobar tu francés? Entrena la Llamada Exacta de 5 Fases
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 max-w-3xl">
+              En 5–10 minutos no te van a examinar de código: comprobarán cómo saludas por teléfono, tu Pitch de 60–90s, tu TFG sin pantalla, tu motivación + disponibilidad y 1 pregunta final.
+            </p>
+          </div>
+          <button
+            onClick={() => onNavigate('simulator')}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black text-sm shadow-xl shadow-emerald-500/25 shrink-0 active:scale-95 transition-all"
+          >
+            <PhoneCall className="w-4 h-4" />
+            Entrar al Simulacro de Llamada
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
       {/* Quick Visual Launcher for All 7 Study Modules (Impossible to miss on iPhone or PC!) */}
       <div className="glass-card rounded-3xl p-4 sm:p-6 border-sky-500/30 space-y-3">
         <div className="flex items-center justify-between">

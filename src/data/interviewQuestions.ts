@@ -219,3 +219,136 @@ export const SURVIVAL_PHRASES = [
   },
 ];
 
+export interface PhoneScreeningStep {
+  stepNumber: number;
+  timeWindow: string;
+  stageTitleEs: string;
+  callerPromptFr: string;
+  callerPromptEs: string;
+  targetSeconds: number;
+  checklistEs: string[];
+  samuelScriptFr: string;
+  samuelScriptEs: string;
+  emergencyLineFr: string;
+  emergencyLineEs: string;
+}
+
+export const PHONE_SCREENING_STEPS: PhoneScreeningStep[] = [
+  {
+    stepNumber: 1,
+    timeWindow: 'Minuto 0:00 – 1:00',
+    stageTitleEs: '1. Descuelgue Telefónico & Rompehielos',
+    callerPromptFr:
+      "Bonjour Samuel ! C'est Camille de Capgemini à Valence. Vous m'entendez bien ? Comment allez-vous aujourd'hui ?",
+    callerPromptEs:
+      '¡Hola Samuel! Soy Camille de Capgemini Valencia. ¿Me escuchas bien? ¿Cómo estás hoy?',
+    targetSeconds: 20,
+    checklistEs: [
+      'Confirmar audio con "Je vous entends parfaitement" (nunca "j’écoute bien").',
+      'Responder con energía ("Je vais très bien, merci, et vous ?").',
+      'Mostrar entusiasmo ("J’avais vraiment hâte d’échanger avec vous").',
+    ],
+    samuelScriptFr:
+      "Bonjour Camille ! Oui, je vous entends parfaitement. Je vais très bien, merci beaucoup, et vous ? J'avais vraiment hâte d'échanger avec vous aujourd'hui.",
+    samuelScriptEs:
+      '¡Hola Camille! Sí, la escucho perfectamente. Estoy muy bien, muchas gracias, ¿y usted? Tenía muchas ganas de hablar con usted hoy.',
+    emergencyLineFr:
+      "Excusez-moi, la ligne coupe un tout petit peu, pourriez-vous répéter s'il vous plaît ?",
+    emergencyLineEs:
+      'Disculpe, la línea se corta un poquito, ¿podría repetir por favor?',
+  },
+  {
+    stepNumber: 2,
+    timeWindow: 'Minuto 1:00 – 3:30',
+    stageTitleEs: '2. Pitch Express (60-90 seg) + Tu Certificado Capgemini 2025',
+    callerPromptFr:
+      "Parfait ! Comme cet appel dure environ cinq à dix minutes pour évaluer votre niveau de français, pourriez-vous vous présenter brièvement et me parler de votre parcours ?",
+    callerPromptEs:
+      '¡Perfecto! Como esta llamada dura entre 5 y 10 minutos para evaluar tu nivel de francés, ¿podrías presentarte brevemente y hablarme de tu trayectoria?',
+    targetSeconds: 75,
+    checklistEs: [
+      '4º año de Ingeniería Telemática en la ETSE-UV.',
+      'Tu stack: Python, Java, C++, SQL, JS + aprendiendo React, Node.js y Spring Boot.',
+      'Mencionar el certificado «Testing et Intégration Continue» de Capgemini (2025).',
+    ],
+    samuelScriptFr:
+      "Bien sûr ! Je m'appelle Samuel Ramírez et je suis actuellement en quatrième et dernière année d'Ingénierie Télématique à l'ETSE-UV, à Valence. Je programme principalement en Python, Java, C++, SQL et JavaScript, et je me forme en ce moment sur React, Node.js et Spring Boot. Par ailleurs, en 2025, j'ai suivi la certification « Testing et Intégration Continue » dispensée par Capgemini, ce qui m'a donné très envie de réaliser mon stage de fin d'études avec vous.",
+    samuelScriptEs:
+      '¡Por supuesto! Me llamo Samuel Ramírez y actualmente estoy en cuarto y último año de Ingeniería Telemática en la ETSE-UV, en Valencia. Programo principalmente en Python, Java, C++, SQL y JS, y me estoy formando en React, Node.js y Spring Boot. Además, en 2025 cursé la certificación «Testing e Integración Continua» de Capgemini, lo que me dio muchas ganas de hacer mis prácticas con ustedes.',
+    emergencyLineFr:
+      "Si je comprends bien, vous voulez que je me présente rapidement. Alors, tout d'abord...",
+    emergencyLineEs:
+      'Si entiendo bien, quiere que me presente rápidamente. Bueno, en primer lugar...',
+  },
+  {
+    stepNumber: 3,
+    timeWindow: 'Minuto 3:30 – 6:00',
+    stageTitleEs: '3. Explicar tu TFG (PyTorch + Drones) por Teléfono (Sin Pantalla)',
+    callerPromptFr:
+      "Très bien ! Et parlez-moi un peu de votre projet de fin d'études ou d'un projet technique dont vous êtes fier.",
+    callerPromptEs:
+      '¡Muy bien! Y háblame un poco de tu Trabajo de Fin de Grado o de un proyecto técnico del que estés orgulloso.',
+    targetSeconds: 60,
+    checklistEs: [
+      'Usar "Mon projet de fin d’études porte sur..." (trata sobre...).',
+      'Explicar claro sin ver pantalla: agente DRL en PyTorch + dron autónomo.',
+      'Mencionar arquitectura cliente-servidor (Gymnasium ↔ PyTorch) con "tandis que".',
+    ],
+    samuelScriptFr:
+      "Avec plaisir ! Mon projet de fin d'études porte sur l'intelligence artificielle appliquée aux drones. Plus précisément, je développe avec PyTorch un agent d'apprentissage par renforcement profond pour faire atterrir un drone de manière autonome sur une plateforme mobile, même avec du vent. Sur le plan télématique, j'ai conçu une architecture client-serveur : le simulateur Gymnasium agit comme client, tandis que le réseau de neurones fonctionne comme serveur.",
+    samuelScriptEs:
+      '¡Con mucho gusto! Mi TFG trata sobre la IA aplicada a los drones. Más concretamente, desarrollo con PyTorch un agente de aprendizaje por refuerzo profundo para hacer aterrizar un dron de forma autónoma sobre una plataforma móvil, incluso con viento. En el plano telemático, diseñé una arquitectura cliente-servidor: el simulador Gymnasium actúa como cliente, mientras que la red neuronal funciona como servidor.',
+    emergencyLineFr:
+      "Pour expliquer simplement sans schéma : d'un côté j'ai le simulateur, et de l'autre côté j'ai mon serveur en PyTorch.",
+    emergencyLineEs:
+      'Para explicarlo sencillo sin diagrama: por un lado tengo el simulador, y por otro tengo mi servidor en PyTorch.',
+  },
+  {
+    stepNumber: 4,
+    timeWindow: 'Minuto 6:00 – 8:30',
+    stageTitleEs: '4. Motivación Capgemini Valencia, Idiomas & Disponibilidad',
+    callerPromptFr:
+      "C'est très clair. Pourquoi l'Agile Delivery Center de Valence, comment évaluez-vous votre français au quotidien, et quelles sont vos disponibilités pour commencer le stage ?",
+    callerPromptEs:
+      'Está muy claro. ¿Por qué el Agile Delivery Center de Valencia, cómo evalúas tu francés en el día a día, y cuál es tu disponibilidad para empezar las prácticas?',
+    targetSeconds: 50,
+    checklistEs: [
+      'Usar el marcador B2: "Bien que mon français soit encore en perfectionnement...".',
+      'Destacar inglés bilingue + aprendizaje rápido diario.',
+      'Dejar clara tu disponibilidad para prácticas curriculares ("stage conventionné").',
+    ],
+    samuelScriptFr:
+      "Je veux rejoindre l'ADC de Valence pour son environnement international et sa culture Agile. Bien que mon français soit encore en perfectionnement, je m'entraîne tous les jours à l'oral et, étant bilingue en anglais et espagnol, je communique très facilement en équipe. Concernant mes disponibilités, je suis prêt à commencer mon stage conventionné dès que possible selon le calendrier de mon université.",
+    samuelScriptEs:
+      'Quiero unirme al ADC de Valencia por su entorno internacional y su cultura Agile. Aunque mi francés sigue en perfeccionamiento, practico cada día a nivel oral y, siendo bilingüe en inglés y español, me comunico muy fácilmente en equipo. En cuanto a mi disponibilidad, estoy listo para empezar mis prácticas curriculares lo antes posible según el calendario de mi universidad.',
+    emergencyLineFr:
+      "Excusez-moi, pourriez-vous répéter la dernière partie sur les dates, s'il vous plaît ?",
+    emergencyLineEs:
+      'Disculpe, ¿podría repetir la última parte sobre las fechas, por favor?',
+  },
+  {
+    stepNumber: 5,
+    timeWindow: 'Minuto 8:30 – 10:00',
+    stageTitleEs: '5. Cierre Brillante + Tu Pregunta Final al Reclutador',
+    callerPromptFr:
+      "Très bien Samuel, votre niveau de français est très compréhensible ! Avez-vous une question rapide avant que nous terminions cet appel ?",
+    callerPromptEs:
+      '¡Muy bien Samuel, tu nivel de francés es muy comprensible! ¿Tienes alguna pregunta rápida antes de terminar esta llamada?',
+    targetSeconds: 30,
+    checklistEs: [
+      'NUNCA digas "Non, rien" -> haz siempre 1 pregunta corta usando "J’aurais une petite question".',
+      'Preguntar por los próximos pasos o por las tecnologías del equipo en Valencia.',
+      'Despedirte con "Merci beaucoup pour votre temps, excellente journée !".',
+    ],
+    samuelScriptFr:
+      "Oui, j'aurais une petite question : quelles sont les prochaines étapes du processus et quelles technologies utilisez-vous le plus sur vos projets francophones à Valence ? ... Merci beaucoup pour votre temps Camille, je vous souhaite une excellente journée !",
+    samuelScriptEs:
+      'Sí, tendría una pequeña pregunta: ¿cuáles son los próximos pasos del proceso y qué tecnologías utilizan más en vuestros proyectos francófonos en Valencia? ... ¡Muchas gracias por su tiempo Camille, le deseo un excelente día!',
+    emergencyLineFr:
+      "Je vous remercie sincèrement pour cet appel et je reste à votre entière disposition. Bonne journée !",
+    emergencyLineEs:
+      'Le agradezco sinceramente esta llamada y quedo a su entera disposición. ¡Buen día!',
+  },
+];
+
+

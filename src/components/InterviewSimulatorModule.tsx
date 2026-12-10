@@ -20,10 +20,14 @@ import {
   ArrowLeft,
   LifeBuoy,
   BookOpen,
+  Flame,
+  ShieldCheck,
 } from 'lucide-react';
 import {
   INTERVIEW_QUESTIONS,
   PHONE_SCREENING_STEPS,
+  MORNING_CHECK_A2_BLOCKS,
+  A2_WILDCARDS_PHONETIC,
 } from '../data/interviewQuestions';
 import { speechService, createFrenchRecognizer } from '../utils/speech';
 
@@ -36,9 +40,11 @@ interface InterviewSimulatorModuleProps {
 export const InterviewSimulatorModule: React.FC<
   InterviewSimulatorModuleProps
 > = ({ masteredQuestions, onToggleMasteredQuestion, onAddXp }) => {
-  const [simMode, setSimMode] = useState<'phone-call' | 'question-bank'>(
-    'phone-call'
-  );
+  const [simMode, setSimMode] = useState<
+    'morning-sprint' | 'phone-call' | 'question-bank'
+  >('morning-sprint');
+  const [masteredA2Blocks, setMasteredA2Blocks] = useState<string[]>([]);
+  const [showPhonetics, setShowPhonetics] = useState<boolean>(true);
 
   // --- Phone Call 5-10 min Simulator State ---
   const [callActive, setCallActive] = useState<boolean>(false);
@@ -221,6 +227,17 @@ export const InterviewSimulatorModule: React.FC<
       <div className="flex flex-wrap items-center justify-between gap-3 glass-card p-3 sm:p-4 rounded-2xl">
         <div className="flex flex-wrap items-center gap-2">
           <button
+            onClick={() => setSimMode('morning-sprint')}
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 ${
+              simMode === 'morning-sprint'
+                ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-lg shadow-amber-500/25'
+                : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'
+            }`}
+          >
+            <Flame className="w-4 h-4" />
+            1. Plan Choque Mañana 10:00 (Fonética + Reasignación)
+          </button>
+          <button
             onClick={() => setSimMode('phone-call')}
             className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 ${
               simMode === 'phone-call'
@@ -229,7 +246,7 @@ export const InterviewSimulatorModule: React.FC<
             }`}
           >
             <PhoneCall className="w-4 h-4" />
-            1. Simulacro Llamada Express 5–10 min (¡Tu Prueba!)
+            2. Simulacro Llamada 5–10 min
           </button>
           <button
             onClick={() => setSimMode('question-bank')}
@@ -240,10 +257,189 @@ export const InterviewSimulatorModule: React.FC<
             }`}
           >
             <BookOpen className="w-4 h-4" />
-            2. Banco Completo de 12 Preguntas ({masteredQuestions.length}/12)
+            3. Banco 12 Preguntas ({masteredQuestions.length}/12)
           </button>
         </div>
       </div>
+
+      {/* MODE 0: MORNING 10:00 AM SPRINT (A2/B1 CHECK + PHONETICS + REASSIGNMENT) */}
+      {simMode === 'morning-sprint' && (
+        <div className="space-y-6">
+          <div className="glass-card rounded-3xl p-5 sm:p-6 border-amber-400/50 bg-gradient-to-r from-amber-950/35 via-slate-900/95 to-orange-950/30 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-black">
+                  <Flame className="w-3.5 h-3.5" />
+                  ESTRATEGIA MAÑANA 10:00 AM • CHECK ORAL + REASIGNACIÓN
+                </span>
+                <h2 className="text-lg sm:text-2xl font-black text-white mt-2">
+                  Los 5 Bloques Exactos para Asegurar tu Plaza Mañana
+                </h2>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setShowPhonetics(!showPhonetics)}
+                  className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 border border-amber-400/30"
+                >
+                  {showPhonetics
+                    ? '🙈 Ocultar Fonética'
+                    : '🗣️ Mostrar Guía Fonética'}
+                </button>
+                <span className="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-black">
+                  Dominados: {masteredA2Blocks.length} /{' '}
+                  {MORNING_CHECK_A2_BLOCKS.length}
+                </span>
+              </div>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              💡 <strong>Regla de oro para mañana:</strong> No corras ni intentes fingir un francés perfecto. Habla <strong>despacio y vocalizando</strong>, demuestra tu base técnica (Telemática ETSE-UV, PyTorch, Java, Certificado Capgemini 2025, Inglés nativo) y ten lista la <strong>Frase #5 de Reasignación</strong> por si el proyecto exige B2 puro desde el día 1.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {MORNING_CHECK_A2_BLOCKS.map((blk) => {
+              const isDone = masteredA2Blocks.includes(blk.id);
+              const isReassign = blk.id === 'a2-reassignment';
+              return (
+                <div
+                  key={blk.id}
+                  className={`glass-card rounded-3xl p-5 sm:p-6 space-y-4 transition-all ${
+                    isReassign
+                      ? 'border-2 border-amber-400/60 bg-amber-950/15'
+                      : isDone
+                      ? 'border-emerald-500/50 bg-emerald-950/10'
+                      : ''
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-black border ${
+                        isReassign
+                          ? 'bg-amber-500/20 text-amber-300 border-amber-400/50'
+                          : 'bg-sky-500/15 text-sky-300 border-sky-400/30'
+                      }`}
+                    >
+                      {blk.badgeEs}
+                    </span>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        onClick={() => speechService.speak(blk.questionFr)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold"
+                      >
+                        <Volume2 className="w-3.5 h-3.5" /> Oír Pregunta
+                      </button>
+                      <button
+                        onClick={() => {
+                          speechService.speak(blk.answerFr);
+                          onAddXp(10, 'Audio de repaso escuchado');
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-bold shadow"
+                      >
+                        <Volume2 className="w-3.5 h-3.5" /> Escuchar Tu Respuesta
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (!isDone) {
+                            setMasteredA2Blocks((prev) => [...prev, blk.id]);
+                            onAddXp(25, 'Bloque para mañana dominado');
+                            try {
+                              confetti({
+                                particleCount: 50,
+                                spread: 60,
+                                origin: { y: 0.65 },
+                              });
+                            } catch {
+                              // ignore
+                            }
+                          } else {
+                            setMasteredA2Blocks((prev) =>
+                              prev.filter((id) => id !== blk.id)
+                            );
+                          }
+                        }}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black border transition-all ${
+                          isDone
+                            ? 'bg-emerald-500 border-emerald-400 text-slate-950'
+                            : 'bg-slate-900 border-white/15 text-slate-200 hover:border-emerald-400'
+                        }`}
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        {isDone ? 'Dominado' : 'Ya me sale'}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="text-xs sm:text-sm font-bold text-slate-300">
+                    🎙️ Entrevistador: « {blk.questionFr} »{' '}
+                    <span className="text-slate-500 font-normal">
+                      ({blk.questionEs})
+                    </span>
+                  </div>
+
+                  <div className="bg-slate-950/90 border border-white/10 rounded-2xl p-4 space-y-2.5">
+                    <p className="text-sm sm:text-base font-bold text-white leading-relaxed">
+                      « {blk.answerFr} »
+                    </p>
+                    {showPhonetics && (
+                      <div className="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs sm:text-sm font-mono text-amber-200 leading-relaxed">
+                        🗣️ <strong>Cómo suena (léelo tal cual en español):</strong>{' '}
+                        {blk.phoneticSpanish}
+                      </div>
+                    )}
+                    <p className="text-xs text-slate-400 pt-1">
+                      🇪🇸 {blk.answerEs}
+                    </p>
+                  </div>
+
+                  <div className="text-xs text-emerald-300 flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                    <span>
+                      <strong>Consejo táctico:</strong> {blk.strategyTipEs}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* 4 Emergency Wildcards with Spanish Phonetics */}
+          <div className="glass-card rounded-3xl p-5 sm:p-6 border-rose-500/30 space-y-4">
+            <div className="flex items-center gap-2 text-rose-400 font-extrabold text-sm sm:text-base">
+              <LifeBuoy className="w-5 h-5" />
+              4 Comodines de Supervivencia (Tenlos delante mañana a las 10:00)
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {A2_WILDCARDS_PHONETIC.map((wc, i) => (
+                <div
+                  key={i}
+                  className="bg-slate-950/85 border border-white/10 rounded-2xl p-4 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-amber-300">
+                      {wc.titleEs}
+                    </span>
+                    <button
+                      onClick={() => speechService.speak(wc.fr)}
+                      className="p-1.5 rounded-lg bg-sky-500/20 text-sky-300"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  <p className="text-sm font-bold text-white">« {wc.fr} »</p>
+                  {showPhonetics && (
+                    <p className="text-xs font-mono text-amber-200">
+                      🗣️ {wc.phonetic}
+                    </p>
+                  )}
+                  <p className="text-[11px] text-slate-400">🇪🇸 {wc.es}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* MODE 1: 5-10 MIN PHONE SCREENING SIMULATOR */}
       {simMode === 'phone-call' && (

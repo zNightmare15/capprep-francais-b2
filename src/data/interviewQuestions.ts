@@ -351,4 +351,120 @@ export const PHONE_SCREENING_STEPS: PhoneScreeningStep[] = [
   },
 ];
 
+export interface CheckA2Block {
+  id: string;
+  badgeEs: string;
+  questionFr: string;
+  questionEs: string;
+  answerFr: string;
+  phoneticSpanish: string;
+  answerEs: string;
+  strategyTipEs: string;
+}
+
+export const MORNING_CHECK_A2_BLOCKS: CheckA2Block[] = [
+  {
+    id: 'a2-pitch',
+    badgeEs: '1. Tu Pitch Corto de 45–60s (Con tus datos reales)',
+    questionFr: 'Bonjour Samuel ! Pouvez-vous vous présenter brièvement ?',
+    questionEs: '¡Hola Samuel! ¿Puedes presentarte brevemente?',
+    answerFr:
+      "Bonjour, merci beaucoup pour cette opportunité. Je m'appelle Samuel Ramírez, j'habite à Valence et je suis en dernière année d'Ingénierie Télématique à l'ETSE-UV. J'ai une bonne base technique en Python, Java, C++, SQL et JavaScript, et j'apprends actuellement React, Spring Boot et PyTorch pour mon projet de fin d'études. De plus, en 2025 j'ai suivi le certificat Testing et Intégration Continue de Capgemini. Je suis très motivé pour faire mon stage ici, à l'ADCenter de Valence.",
+    phoneticSpanish:
+      'Bon-yúr, mer-sí bo-kú pur set o-por-tu-ni-té. Ye ma-pel Samuel Ramírez, ya-bít a Va-láns e ye suí an der-niér a-né dan-ye-nie-rí te-le-ma-tík a l’ETSE-UV. Ye un bon bas tec-ník an Python, Java, SQL e JavaScript, e ya-prán ak-tuel-mán React, Spring Boot e PyTorch pur mon pro-yé de fan de-túd. De plús, an 2025 ye suí-ví le ser-ti-fi-ká Testing e an-te-gra-syón kon-ti-nú de Capgemini. Ye suí tre mo-ti-vé pur fer mon estash i-sí, a l’ADCenter de Va-láns.',
+    answerEs:
+      'Hola, muchas gracias por esta oportunidad. Me llamo Samuel Ramírez, vivo en Valencia y estoy en último año de Ingeniería Telemática en la ETSE-UV. Tengo buena base técnica en Python, Java, C++, SQL y JS, y estoy aprendiendo React, Spring Boot y PyTorch para mi TFG. Además, en 2025 cursé el certificado de Testing e Integración Continua de Capgemini. Estoy muy motivado por hacer mis prácticas aquí, en el ADCenter de Valencia.',
+    strategyTipEs:
+      'Habla despacio y vocaliza claro. No corras: decir esto en 50 segundos con calma suena diez veces mejor que correr.',
+  },
+  {
+    id: 'a2-level',
+    badgeEs: '2. Cómo explicar tu nivel de francés con honestidad y actitud',
+    questionFr: 'Comment évaluez-vous votre niveau de français ?',
+    questionEs: '¿Cómo evalúas tu nivel de francés?',
+    answerFr:
+      "Pour être honnête, mon niveau actuel est plutôt A2 ou début B1. Je comprends bien les idées générales et la documentation technique, mais j'ai besoin de pratiquer davantage à l'oral. Cependant, je suis très motivé pour l'améliorer rapidement et je n'ai pas peur d'apprendre.",
+    phoneticSpanish:
+      'Pur etr o-nét, mon ni-vó ak-tuél e plu-tó A2 u de-bú B1. Ye kon-prán bián le-zi-dé ye-ne-rál e la do-ku-man-ta-syón tec-ník, me ye be-zúan de pra-ti-ké da-van-tásh a lo-rál. Se-pan-dán, ye suí tre mo-ti-vé pur la-me-lio-ré ra-pid-mán e ye ne pa per da-prándr.',
+    answerEs:
+      'Para ser honesto, mi nivel actual es más bien A2 o inicio de B1. Entiendo bien las ideas generales y la documentación técnica, pero necesito practicar más a nivel oral. Sin embargo, estoy muy motivado para mejorarlo rápido y no tengo miedo de aprender.',
+    strategyTipEs:
+      'No finjas un B2 perfecto si te bloqueas: la honestidad + "je n\'ai pas peur d\'apprendre" genera muchísima confianza en RRHH.',
+  },
+  {
+    id: 'a2-why-cap',
+    badgeEs: '3. ¿Por qué Capgemini ADCenter Valencia?',
+    questionFr: 'Pourquoi voulez-vous faire votre stage chez Capgemini ?',
+    questionEs: '¿Por qué quieres hacer tus prácticas en Capgemini?',
+    answerFr:
+      "Parce que Capgemini est une entreprise leader dans le secteur technologique. J'ai déjà suivi votre formation en Testing et Intégration Continue en 2025 et j'aimerais travailler dans un environnement professionnel, apprendre des bonnes pratiques et contribuer aux projets de l'équipe.",
+    phoneticSpanish:
+      'Pars-ke Capgemini et ün an-tre-prís li-dér dan le sek-tér tek-no-lo-yík. Ye de-yá suí-ví votr for-ma-syón an Testing an 2025 e yem-ré tra-va-yé dan-zun an-vi-ron-mán pro-fe-sio-nél, a-prándr de bon pra-tík e kon-tri-bu-é o pro-yé de le-kíp.',
+    answerEs:
+      'Porque Capgemini es una empresa líder en el sector tecnológico. Ya cursé vuestra formación de Testing e Integración Continua en 2025 y me gustaría trabajar en un entorno profesional, aprender buenas prácticas y contribuir a los proyectos del equipo.',
+    strategyTipEs:
+      'Frase corta, directa y con tu carta ganadora: el certificado de Capgemini de 2025.',
+  },
+  {
+    id: 'a2-strengths',
+    badgeEs: '4. Puntos fuertes + Idiomas (Tu inglés nativo)',
+    questionFr:
+      'Quels sont vos points forts et comment voyez-vous le travail dans un environnement international ?',
+    questionEs:
+      '¿Cuáles son tus puntos fuertes y cómo ves trabajar en un entorno internacional?',
+    answerFr:
+      "Je suis une personne responsable, curieuse et j'apprends vite. J'aime beaucoup travailler en équipe et résoudre des problèmes techniques. De plus, je suis bilingue en anglais et en espagnol, donc je suis totalement habitué à travailler dans un environnement international.",
+    phoneticSpanish:
+      'Ye suí ün per-són res-pon-sábl, ku-riés e ya-prán vit. Yem bo-kú tra-va-yé an e-kíp e re-zúdr de pro-blém tec-ník. De plús, ye suí bi-láng an an-glé e an es-pa-ñól, donk ye suí to-tal-mán a-bi-tu-é a tra-va-yé dan-zun an-vi-ron-mán an-ter-na-sio-nál.',
+    answerEs:
+      'Soy una persona responsable, curiosa y aprendo rápido. Me gusta mucho trabajar en equipo y resolver problemas técnicos. Además, soy bilingüe en inglés y español, así que estoy totalmente acostumbrado a trabajar en un entorno internacional.',
+    strategyTipEs:
+      'Recuerda mencionar tu inglés bilingüe: en el ADCenter Valencia eso multiplica tu valor aunque el francés esté en A2/B1.',
+  },
+  {
+    id: 'a2-reassignment',
+    badgeEs: '5. EL CIERRE DE ORO (Si piden B2 y quieres reasignación)',
+    questionFr:
+      "Merci Samuel. Pour ce projet précis, le client demande un niveau B2 dès le premier jour...",
+    questionEs:
+      'Gracias Samuel. Para este proyecto concreto, el cliente pide un nivel B2 desde el primer día...',
+    answerFr:
+      "Je comprends tout à fait. Si ce projet demande un niveau B2 dès le premier jour, je reste totalement disponible pour d'autres projets en espagnol ou en anglais au sein de l'ADCenter de Valence. Mon objectif est d'intégrer Capgemini et d'apporter ma motivation et mes compétences techniques.",
+    phoneticSpanish:
+      'Ye kon-prán tu-ta-fé. Si se pro-yé de-mánd un ni-vó B2 de le pre-mié yur, ye rest to-tal-mán dis-po-níbl pur dotr pro-yé an es-pa-ñól u an an-glé o san de l’ADCenter de Va-láns. Mon ob-yek-tíf e dan-te-gré Capgemini e da-por-té ma mo-ti-va-syón e me kon-pe-táns tec-ník.',
+    answerEs:
+      'Lo entiendo perfectamente. Si este proyecto exige un nivel B2 desde el primer día, quedo totalmente disponible para otros proyectos en español o en inglés dentro del ADCenter de Valencia. Mi objetivo es entrar en Capgemini y aportar mi motivación y mis competencias técnicas.',
+    strategyTipEs:
+      '¡Memoriza esta frase al 100%! Si te dicen que el francés no llega para ESE cliente, esta respuesta abre la puerta a que te pasen a otro equipo de Valencia.',
+  },
+];
+
+export const A2_WILDCARDS_PHONETIC = [
+  {
+    titleEs: '1. Si no has entendido la pregunta',
+    fr: "Pardon, pouvez-vous répéter plus lentement, s'il vous plaît ?",
+    phonetic: 'Par-dón, pu-vé vu re-pe-té plú lan-te-mán, sil vu ple?',
+    es: 'Perdón, ¿puede repetir más despacio, por favor?',
+  },
+  {
+    titleEs: '2. Para confirmar si entendiste bien',
+    fr: 'Si je comprends bien, vous me demandez...',
+    phonetic: 'Si ye kon-prán bián, vu me de-man-dé...',
+    es: 'Si entiendo bien, me pregunta...',
+  },
+  {
+    titleEs: '3. Si te falta una palabra en francés',
+    fr: 'Comment dit-on « ... » en français ?',
+    phonetic: 'Ko-mán di-tón "..." an fran-sé?',
+    es: '¿Cómo se dice «...» en francés?',
+  },
+  {
+    titleEs: '4. Para ganar 3 segundos mientras piensas',
+    fr: "C'est une bonne question... Alors, je pense que...",
+    phonetic: 'Se tün bon kes-tyón... A-lór, ye pans ke...',
+    es: 'Es una buena pregunta... Pues, pienso que...',
+  },
+];
+
+
 

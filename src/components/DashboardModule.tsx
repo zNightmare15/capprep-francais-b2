@@ -197,23 +197,23 @@ export const DashboardModule: React.FC<DashboardModuleProps> = ({
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-950/90 via-teal-950/80 to-sky-950/90 border-2 border-emerald-400/50 p-5 sm:p-6 shadow-2xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-black">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-black">
               <PhoneCall className="w-3.5 h-3.5 animate-pulse" />
-              PREPARACIÓN INMEDIATA • LLAMADA DE NIVEL (5–10 MIN)
+              ENTREVISTA MAÑANA 10:00 AM • PLAN DE CHOQUE + REASIGNACIÓN
             </div>
             <h3 className="text-lg sm:text-xl font-black text-white">
-              ¿Te llaman pronto para comprobar tu francés? Entrena la Llamada Exacta de 5 Fases
+              Plan Intensivo para Mañana: Check Oral (Fonética en Español + Frase de Reasignación + Llamada 5–10 min)
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 max-w-3xl">
-              En 5–10 minutos no te van a examinar de código: comprobarán cómo saludas por teléfono, tu Pitch de 60–90s, tu TFG sin pantalla, tu motivación + disponibilidad y 1 pregunta final.
+              Incluye tu Pitch de 45–60s con pronunciación escrita en español, cómo explicar tu nivel con honestidad, el cierre de oro para reasignación en Capgemini ADCenter Valencia y el simulacro cronometrado.
             </p>
           </div>
           <button
             onClick={() => onNavigate('simulator')}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black text-sm shadow-xl shadow-emerald-500/25 shrink-0 active:scale-95 transition-all"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-black text-sm shadow-xl shadow-amber-500/25 shrink-0 active:scale-95 transition-all"
           >
-            <PhoneCall className="w-4 h-4" />
-            Entrar al Simulacro de Llamada
+            <Flame className="w-4 h-4" />
+            Entrar al Plan Mañana 10:00
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

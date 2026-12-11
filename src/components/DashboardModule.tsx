@@ -79,6 +79,17 @@ const QUICK_CHALLENGES = [
       "J'ai conçu une architecture client-serveur entre Gymnasium et PyTorch",
     tip: '¡Perfecto! "J\'ai conçu" (del verbo concevoir) demuestra un vocabulario de ingeniero B2/C1.',
   },
+  {
+    qEs: '¿Cómo preguntas al final «¿Qué puedo mejorar para adaptarme mejor al puesto?»?',
+    options: [
+      "Qu'est-ce que je peux améliorer pour mieux m'adapter au poste ?",
+      "Qu'est-ce que je peux améliorer pour me adapter en le poste ?",
+      'Que peux-je améliorer pour adapter le poste ?',
+    ],
+    correct:
+      "Qu'est-ce que je peux améliorer pour mieux m'adapter au poste ?",
+    tip: '¡Brutal! "pour mieux m\'adapter au poste" muestra proactividad y humildad profesional.',
+  },
 ];
 
 const INTERACTIVE_CV_BADGES = [

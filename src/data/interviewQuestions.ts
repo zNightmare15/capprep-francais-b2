@@ -437,6 +437,20 @@ export const MORNING_CHECK_A2_BLOCKS: CheckA2Block[] = [
     strategyTipEs:
       '¡Memoriza esta frase al 100%! Si te dicen que el francés no llega para ESE cliente, esta respuesta abre la puerta a que te pasen a otro equipo de Valencia.',
   },
+  {
+    id: 'a2-improve-question',
+    badgeEs: '6. TU PREGUNTA FINAL: ¿Cómo puedo mejorar para adaptarme al puesto?',
+    questionFr: 'Avez-vous une question avant de terminer cet appel ?',
+    questionEs: '¿Tienes alguna pregunta antes de terminar esta llamada?',
+    answerFr:
+      "Oui, j'ai une petite question : qu'est-ce que je peux améliorer avant de commencer pour mieux m'adapter au poste et à l'équipe ?",
+    phoneticSpanish:
+      'Uí, ye ün pe-tít kes-tyón: kes-ke ye pö a-me-lio-ré a-ván de ko-man-sé pur miö ma-dap-té o post e a le-kíp?',
+    answerEs:
+      'Sí, tengo una pequeña pregunta: ¿qué puedo mejorar antes de empezar para adaptarme mejor al puesto y al equipo?',
+    strategyTipEs:
+      'Versión corta si tienes prisa: « Que me conseillez-vous d\'améliorer pour bien m\'adapter à l\'équipe ? » (Ke me kon-se-yé vu da-me-lio-ré pur bián ma-dap-té a le-kíp?).',
+  },
 ];
 
 export const A2_WILDCARDS_PHONETIC = [

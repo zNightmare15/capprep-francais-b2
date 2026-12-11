@@ -522,5 +522,15 @@ export const GRAMMAR_DRILLS: GrammarDrillQuestion[] = [
     correctAnswer: 'ai acquis',
     explanationEs: 'El participio pasado de "acquérir" es "acquis" → "j\'ai acquis" [zhe a-ki].',
   },
+  {
+    id: 'gd-13',
+    type: 'connector',
+    tenseOrTopic: 'Question de Clôture (S’adapter au poste)',
+    promptFr: 'J’ai une petite question : qu’est-ce que je peux améliorer avant de commencer pour mieux ______ au poste ?',
+    translationEs: 'Tengo una pequeña pregunta: ¿qué puedo mejorar antes de empezar para adaptarme mejor al puesto?',
+    options: ['m’adapter', 'me adapter', 'adapter moi', 'être adapté'],
+    correctAnswer: 'm’adapter',
+    explanationEs: 'El verbo pronominal "s\'adapter à" en infinitivo con "je" lleva el pronombre "me" apostrofado ante vocal: "pour mieux m\'adapter au poste".',
+  },
 ];
 
